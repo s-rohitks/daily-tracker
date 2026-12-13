@@ -52,14 +52,15 @@ sap.ui.define(
 
     return Controller.extend("dailytracker.controller.App", {
       onInit() {
-        this._filter = "all";
+        this._filter = "today";
         this._storageReadFailed = false;
         const tasks = this._loadTasks();
         const model = new JSONModel({
           tasks,
           visibleTasks: [],
-          todayCount: 0,
-          upcomingCount: 0,
+          totalCount: 0,
+          overdueCount: 0,
+          donePercent: 0,
           openCount: 0,
           completedCount: 0,
           saveStatus: "",
@@ -68,6 +69,7 @@ sap.ui.define(
 
         this.getView().setModel(model);
         this._refreshTasks();
+        this.byId("dueDateInput").setValue(localDateString());
         this.byId("dateLabel").setText(
           new Intl.DateTimeFormat(undefined, {
             weekday: "long",
@@ -155,7 +157,7 @@ sap.ui.define(
         let visibleTasks = tasks;
 
         if (this._filter === "today") {
-          visibleTasks = tasks.filter((task) => !task.done && task.dueDate === today);
+          visibleTasks = tasks.filter((task) => !task.done && task.dueDate && task.dueDate <= today);
         } else if (this._filter === "upcoming") {
           visibleTasks = tasks.filter((task) => !task.done && task.dueDate > today);
         } else if (this._filter === "completed") {
@@ -163,16 +165,15 @@ sap.ui.define(
         }
 
         model.setProperty("/visibleTasks", visibleTasks);
+        const completed = tasks.filter((task) => task.done).length;
+        model.setProperty("/totalCount", tasks.length);
+        model.setProperty("/completedCount", completed);
+        model.setProperty("/openCount", tasks.length - completed);
         model.setProperty(
-          "/todayCount",
-          tasks.filter((task) => !task.done && task.dueDate === today).length
+          "/overdueCount",
+          tasks.filter((task) => !task.done && task.dueDate && task.dueDate < today).length
         );
-        model.setProperty(
-          "/upcomingCount",
-          tasks.filter((task) => !task.done && task.dueDate > today).length
-        );
-        model.setProperty("/openCount", tasks.filter((task) => !task.done).length);
-        model.setProperty("/completedCount", tasks.filter((task) => task.done).length);
+        model.setProperty("/donePercent", tasks.length ? Math.round((completed * 100) / tasks.length) : 0);
 
         // Ticking a task changes the object in place, so force the list to re-sort and regroup.
         this.byId("taskList").getBinding("items")?.refresh(true);
@@ -252,11 +253,15 @@ sap.ui.define(
         this._refreshTasks();
         const saved = this._persistTasks();
         titleInput.setValue("");
-        datePicker.setValue("");
+        datePicker.setValue(localDateString());
         titleInput.focus();
         if (saved) {
           MessageToast.show("Task added");
         }
+      },
+
+      onNavChange(event) {
+        this.byId("nav").to(this.byId(event.getParameter("item").getKey()));
       },
 
       onToggleTask() {
