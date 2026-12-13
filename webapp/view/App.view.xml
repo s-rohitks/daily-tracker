@@ -13,7 +13,10 @@
           <contentLeft>
             <HBox alignItems="Center" class="brand">
               <core:Icon src="sap-icon://checklist" class="brandIcon" />
-              <Title text="daymark" level="H2" class="brandName" />
+              <VBox class="brandCopy">
+                <Title text="daymark" level="H2" class="brandName" />
+                <Text text="DAILY PLANNER" class="brandCaption" />
+              </VBox>
             </HBox>
           </contentLeft>
           <contentRight>
@@ -43,7 +46,7 @@
             <Text id="dateLabel" class="dateLabel" />
             <Title text="Make today count." level="H1" class="welcomeTitle" />
             <Text
-              text="A little progress each day adds up to big results."
+              text="A focused plan for today, one small win at a time."
               class="welcomeSubtitle"
             />
           </VBox>
