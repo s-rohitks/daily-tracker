@@ -1,0 +1,386 @@
+.sapUiBody {
+  background: #f5f7fa;
+}
+
+.trackerPage,
+.trackerPage > section {
+  background: #f5f7fa;
+}
+
+.pageContent {
+  min-height: 100vh;
+}
+
+.topBar {
+  height: 3.75rem;
+  padding: 0 max(1.25rem, calc((100vw - 72rem) / 2));
+  background: #ffffff;
+  border-bottom: 1px solid #e7ebf0;
+  box-shadow: none;
+}
+
+.brand {
+  gap: 0.55rem;
+}
+
+.brandIcon {
+  color: #087e8b;
+  font-size: 1.35rem;
+}
+
+.brandName {
+  color: #153044;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.mainContent {
+  box-sizing: border-box;
+  width: min(100% - 2.5rem, 72rem);
+  margin: 0 auto;
+  padding: 2.5rem 0 2rem;
+}
+
+.welcomeBlock {
+  margin-bottom: 1.6rem;
+}
+
+.dateLabel {
+  margin-bottom: 0.4rem;
+  color: #617487;
+  font-size: 0.875rem;
+}
+
+.welcomeTitle {
+  margin: 0;
+  color: #17364b;
+  font-size: clamp(2rem, 4vw, 2.55rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+
+.welcomeSubtitle {
+  margin-top: 0.4rem;
+  color: #617487;
+  font-size: 1rem;
+}
+
+.statsRow {
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.statCard {
+  box-sizing: border-box;
+  flex: 1 1 12rem;
+  min-width: 10rem;
+  min-height: 7rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid #e5eaf0;
+  border-radius: 0.75rem;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgb(22 50 71 / 4%);
+}
+
+.statHeading {
+  gap: 0.55rem;
+}
+
+.statIcon {
+  color: #087e8b;
+  font-size: 0.95rem;
+}
+
+.statOpen .statIcon {
+  color: #4774a5;
+}
+
+.statDone .statIcon {
+  color: #2b8a68;
+}
+
+.statLabel {
+  color: #617487;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.075em;
+}
+
+.statNumber {
+  margin-top: 0.5rem;
+}
+
+.statNumber .sapMObjectNumberText {
+  color: #17364b;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.statNumber .sapMObjectNumberUnit {
+  color: #718295;
+  font-size: 0.82rem;
+}
+
+.quickAddPanel {
+  margin-bottom: 2.1rem;
+  padding: 1.1rem 1.25rem 1.25rem;
+  border: 1px solid #e5eaf0;
+  border-radius: 0.75rem;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgb(22 50 71 / 4%);
+}
+
+.quickAddPanel > .sapMPanelContent {
+  padding: 0;
+  border: 0;
+}
+
+.sectionHeading {
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.sectionHeading .sapMTitle {
+  color: #17364b;
+  font-size: 1rem;
+}
+
+.sectionIcon {
+  color: #087e8b;
+}
+
+.addTaskFields {
+  gap: 0.65rem;
+}
+
+.taskInput {
+  flex: 2 1 15rem;
+}
+
+.categoryInput,
+.dateInput,
+.priorityInput {
+  flex: 1 1 8rem;
+}
+
+.addTaskFields .sapMInputBaseContentWrapper,
+.addTaskFields .sapMComboBoxBase .sapMInputBaseContentWrapper {
+  border-radius: 0.45rem;
+}
+
+.addButton {
+  flex: 0 0 auto;
+}
+
+.tasksSection {
+  width: 100%;
+}
+
+.tasksHeading {
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.tasksHeading .sapMTitle {
+  color: #17364b;
+  font-size: 1.35rem;
+}
+
+.tasksHint {
+  margin-top: 0.15rem;
+  color: #718295;
+  font-size: 0.875rem;
+}
+
+.taskFilters {
+  margin-left: auto;
+}
+
+.taskList {
+  overflow: hidden;
+  border: 1px solid #e5eaf0;
+  border-radius: 0.75rem;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgb(22 50 71 / 4%);
+}
+
+.taskList .sapMListNoData {
+  padding: 2.4rem 1rem;
+  color: #718295;
+}
+
+.taskListItem {
+  min-height: 4.5rem;
+}
+
+.taskRow {
+  min-height: 4.4rem;
+  gap: 0.75rem;
+  padding: 0.55rem 1rem;
+}
+
+.taskCheckbox {
+  flex: 0 0 auto;
+}
+
+.taskDetails {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.taskTitle {
+  overflow: hidden;
+  color: #17364b;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.taskMeta {
+  margin-top: 0.18rem;
+  color: #718295;
+  font-size: 0.78rem;
+}
+
+.priorityStatus {
+  flex: 0 0 auto;
+}
+
+.deleteButton {
+  flex: 0 0 auto;
+}
+
+.saveMessage {
+  margin-bottom: 0.75rem;
+}
+
+.saveFooter {
+  gap: 0.5rem;
+  margin-top: 1.1rem;
+}
+
+.saveIcon {
+  color: #718295;
+  font-size: 0.8rem;
+}
+
+.saveFooterText {
+  color: #718295;
+  font-size: 0.78rem;
+}
+
+@media (max-width: 600px) {
+  .topBar {
+    padding: 0 0.75rem;
+  }
+
+  .topBar .sapMBtnInner {
+    padding-right: 0.4rem;
+    padding-left: 0.4rem;
+  }
+
+  .topBar .sapMBtnContent {
+    font-size: 0.8rem;
+  }
+
+  .mainContent {
+    width: calc(100% - 1.5rem);
+    padding-top: 1.5rem;
+  }
+
+  .welcomeBlock {
+    margin-bottom: 1.15rem;
+  }
+
+  .statsRow {
+    gap: 0.55rem;
+    margin-bottom: 1rem;
+  }
+
+  .statCard {
+    flex-basis: calc(33.333% - 0.4rem);
+    min-width: 0;
+    min-height: 6rem;
+    padding: 0.75rem 0.65rem;
+  }
+
+  .statHeading {
+    gap: 0.35rem;
+  }
+
+  .statLabel {
+    font-size: 0.61rem;
+    letter-spacing: 0.035em;
+  }
+
+  .statNumber .sapMObjectNumberText {
+    font-size: 1.45rem;
+  }
+
+  .statNumber .sapMObjectNumberUnit {
+    display: none;
+  }
+
+  .quickAddPanel {
+    margin-bottom: 1.5rem;
+    padding: 0.9rem;
+  }
+
+  .addTaskFields {
+    gap: 0.55rem;
+  }
+
+  .taskInput,
+  .categoryInput {
+    flex: 1 1 100%;
+  }
+
+  .dateInput,
+  .priorityInput {
+    flex: 1 1 calc(50% - 0.3rem);
+    min-width: 0;
+  }
+
+  .addButton {
+    flex: 1 1 100%;
+  }
+
+  .addButton .sapMBtnInner {
+    width: 100%;
+  }
+
+  .tasksHeading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .taskFilters {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .taskFilters .sapMSegBBtn {
+    min-width: 0;
+  }
+
+  .taskFilters .sapMSegBBtnInner {
+    padding: 0 0.3rem;
+    font-size: 0.75rem;
+  }
+
+  .taskRow {
+    gap: 0.5rem;
+    padding: 0.5rem 0.6rem;
+  }
+
+  .priorityStatus .sapMObjStatusText {
+    font-size: 0.72rem;
+  }
+
+  .deleteButton .sapMBtnInner {
+    min-width: 2rem;
+  }
+}
