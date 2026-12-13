@@ -1,230 +1,46 @@
 html,
 body,
 #content,
-#container {
-  height: 100%;
-}
-
+#container,
 .sapUiComponentContainer > div,
 .sapUiView {
   height: 100%;
 }
 
-:root {
-  --canvas: #f5f6f4;
-  --surface: #ffffff;
-  --ink: #1d302d;
-  --muted: #56665f;
-  --line: #e4e9e5;
-  --brand: #176b5f;
-  --nav: #12352f;
+/* Phone-width column, centred on larger screens */
+.trackerPage {
+  max-width: 30rem;
+  margin: 0 auto;
 }
 
-.sapUiBody,
-.trackerPage,
-.trackerPage > section {
-  background: var(--canvas);
-}
-
-.appShell {
-  display: flex;
-  min-height: 100%;
-}
-
-/* Sidebar */
-.sideNav {
+.screen {
   box-sizing: border-box;
-  flex: 0 0 16rem;
-  padding: 1.75rem 1.1rem;
-  background: var(--nav);
-}
-
-.sideNav .brandName {
-  color: #ffffff;
-  font-size: 1.35rem;
-  padding: 0 0.75rem;
-}
-
-.sideNav .brandCaption {
-  color: #a9cbc2;
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
-  padding: 0 0.75rem 1.25rem;
-}
-
-.sideNav .navFilters {
   display: flex;
   flex-direction: column;
-  width: 100%;
-  height: auto;
-  gap: 0.35rem;
-  background: transparent;
-  border: 0;
-}
-
-.sideNav .navFilters .sapMSegBBtn {
-  width: 100% !important;
-  min-height: 2.75rem;
-  border: 0;
-  border-radius: 0.65rem;
-  background: transparent;
-  color: #e4f1ed;
-  text-align: left;
-}
-
-.sideNav .navFilters .sapMSegBBtnInner {
-  justify-content: flex-start;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  text-shadow: none;
-}
-
-.sideNav .navFilters .sapMSegBBtn:hover {
-  background: #1b463e;
-}
-
-.sideNav .navFilters .sapMSegBBtnSel,
-.sideNav .navFilters .sapMSegBBtnSel:hover {
-  background: #ffffff;
-  color: var(--nav);
-  font-weight: 700;
-}
-
-.progressCard {
-  display: flex;
-  gap: 0.85rem;
-  margin-top: 1.75rem;
+  gap: 0.75rem;
   padding: 1rem;
-  border-radius: 0.9rem;
-  background: #1b463e;
-}
-
-.progressRing {
-  width: 4rem;
-  height: 4rem;
-}
-
-.progressValue {
-  color: #ffffff;
-  font-size: 1.15rem;
-  font-weight: 700;
-}
-
-.progressHint,
-.saveNote {
-  color: #c3ddd6;
-  font-size: 0.75rem;
-}
-
-.backupActions {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 1.25rem;
-}
-
-.backupActions .sapMBtnInner {
-  border: 1px solid #4d7b71;
-  background: transparent;
-  color: #ffffff;
-  text-shadow: none;
-}
-
-.backupActions .sapMBtnIcon {
-  color: #ffffff;
-}
-
-.saveNote {
-  margin-top: 0.75rem;
-}
-
-/* Main area */
-.mainContent {
-  box-sizing: border-box;
-  flex: 1 1 0;
-  min-width: 0;
-  padding: 2.25rem 2.5rem;
 }
 
 .dateLabel {
-  color: var(--brand);
-  font-size: 0.82rem;
   font-weight: 700;
 }
 
-.welcomeTitle {
-  color: var(--ink);
-  font-size: 2.1rem;
-  font-weight: 700;
-  margin: 0.25rem 0 1.35rem;
+.taskList .sapMLIB.taskItem {
+  margin-bottom: 0.6rem;
+  border: 1px solid #d9d9d9;
+  border-radius: 0.75rem;
+  background: #ffffff;
 }
 
-.quickAdd {
-  box-sizing: border-box;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.65rem;
-  border: 2px solid var(--brand);
-  border-radius: 1rem;
-  background: var(--surface);
-  margin-bottom: 1.25rem;
-}
-
-.quickAdd > * {
-  margin: 0;
-  min-width: 0;
-}
-
-.quickAdd .taskInput {
-  flex: 3 1 14rem;
-}
-
-.quickAdd .categoryInput,
-.quickAdd .dateInput,
-.quickAdd .priorityInput {
-  flex: 1 1 8rem;
-}
-
-.quickAdd .addButton {
-  flex: 0 0 auto;
-}
-
-.addButton .sapMBtnInner.sapMBtnEmphasized {
-  background: var(--brand);
-  border-color: var(--brand);
-  color: #ffffff;
-}
-
-.saveMessage {
-  margin-bottom: 0.75rem;
-}
-
-/* Task list */
-.taskList .sapMListUl {
-  background: transparent;
-}
-
-.taskList .sapMGHLI {
+.taskList .sapMLIB.sapMGHLI {
   border: 0;
   background: transparent;
-  color: var(--ink);
-  font-weight: 700;
-}
-
-.taskList .sapMLIB.taskListItem {
-  margin-bottom: 0.5rem;
-  border: 1px solid var(--line);
-  border-radius: 0.8rem;
-  background: var(--surface);
 }
 
 .taskRow {
   display: flex;
-  gap: 0.85rem;
-  padding: 0.6rem 1.1rem;
+  gap: 0.5rem;
+  padding: 0.6rem 0.5rem;
 }
 
 .taskDetails {
@@ -233,65 +49,38 @@ body,
 }
 
 .taskTitle {
-  color: var(--ink);
-  font-weight: 600;
+  font-weight: 700;
 }
 
-.taskMeta {
-  font-size: 0.78rem;
+.card {
+  padding: 1rem;
+  border: 1px solid #d9d9d9;
+  border-radius: 0.75rem;
+  background: #ffffff;
 }
 
-.priorityStatus {
-  flex: 0 0 auto;
+.progressCard {
+  gap: 0.5rem;
+  text-align: center;
 }
 
-@media (max-width: 700px) {
-  .appShell {
-    flex-direction: column;
-  }
+.progressCard .sapMText {
+  width: 100%;
+  text-align: center;
+}
 
-  .sideNav {
-    flex: 0 0 auto;
-    padding: 1rem 0.75rem;
-  }
+.progressCard .bigNumber {
+  color: #0064d9;
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
 
-  .sideNav .navFilters {
-    flex-direction: row;
-  }
+.statValue .sapMObjStatusText {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
 
-  .sideNav .navFilters .sapMSegBBtn {
-    flex: 1 1 0;
-    min-width: 0;
-    text-align: center;
-  }
-
-  .sideNav .navFilters .sapMSegBBtnInner {
-    justify-content: center;
-    padding: 0 0.25rem;
-    font-size: 0.75rem;
-  }
-
-  .progressCard,
-  .saveNote {
-    display: none;
-  }
-
-  .backupActions {
-    margin-top: 0.75rem;
-  }
-
-  .mainContent {
-    flex: 0 0 auto;
-    padding: 1.25rem 0.75rem;
-  }
-
-  .quickAdd .taskInput,
-  .quickAdd .addButton {
-    flex-basis: 100%;
-  }
-
-  .taskRow {
-    gap: 0.45rem;
-    padding: 0.5rem;
-  }
+.saveNote {
+  text-align: center;
 }
