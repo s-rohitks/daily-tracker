@@ -59,6 +59,7 @@ sap.ui.define(
           tasks,
           visibleTasks: [],
           todayCount: 0,
+          upcomingCount: 0,
           openCount: 0,
           completedCount: 0,
           saveStatus: "",
@@ -166,8 +167,50 @@ sap.ui.define(
           "/todayCount",
           tasks.filter((task) => !task.done && task.dueDate === today).length
         );
+        model.setProperty(
+          "/upcomingCount",
+          tasks.filter((task) => !task.done && task.dueDate > today).length
+        );
         model.setProperty("/openCount", tasks.filter((task) => !task.done).length);
         model.setProperty("/completedCount", tasks.filter((task) => task.done).length);
+
+        // Ticking a task changes the object in place, so force the list to re-sort and regroup.
+        this.byId("taskList").getBinding("items")?.refresh(true);
+      },
+
+      getTaskGroup(context) {
+        const dueDate = context.getProperty("dueDate");
+        const today = localDateString();
+        let key;
+
+        if (context.getProperty("done")) {
+          key = "Done";
+        } else if (!dueDate) {
+          key = "No due date";
+        } else if (dueDate < today) {
+          key = "Overdue";
+        } else if (dueDate === today) {
+          key = "Today";
+        } else {
+          key = "Upcoming";
+        }
+
+        return { key, text: key };
+      },
+
+      // Earliest date first, tasks without a date last.
+      compareDueDate(first, second) {
+        if (first === second) {
+          return 0;
+        }
+        if (!first || !second) {
+          return first ? -1 : 1;
+        }
+        return first < second ? -1 : 1;
+      },
+
+      formatDueState(dueDate, done) {
+        return !done && dueDate && dueDate < localDateString() ? "Error" : "None";
       },
 
       onAddTask() {
@@ -247,7 +290,7 @@ sap.ui.define(
         return ({ high: "Error", medium: "Warning", low: "Success" })[priority] || "None";
       },
 
-      formatTaskMeta(category, dueDate) {
+      formatTaskMeta(category, dueDate, done) {
         if (!dueDate) {
           return category || "Personal";
         }
@@ -257,7 +300,7 @@ sap.ui.define(
           month: "short",
           day: "numeric"
         }).format(due);
-        const dueLabel = dueDate < localDateString() ? "Overdue" : "Due";
+        const dueLabel = !done && dueDate < localDateString() ? "Overdue" : "Due";
         return `${category || "Personal"}  ·  ${dueLabel} ${formattedDate}`;
       },
 
