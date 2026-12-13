@@ -25,7 +25,7 @@
             <items>
               <SegmentedButtonItem key="all" text="All tasks ({= ${/openCount} + ${/completedCount}})" />
               <SegmentedButtonItem key="today" text="Today ({/todayCount})" />
-              <SegmentedButtonItem key="upcoming" text="Upcoming" />
+              <SegmentedButtonItem key="upcoming" text="Upcoming ({/upcomingCount})" />
               <SegmentedButtonItem key="completed" text="Done ({/completedCount})" />
             </items>
           </SegmentedButton>
@@ -125,7 +125,7 @@
               path: '/visibleTasks',
               sorter: [
                 { path: 'done', group: '.getTaskGroup' },
-                { path: 'dueDate' }
+                { path: 'dueDate', comparator: '.compareDueDate' }
               ]
             }"
             showSeparators="None"
@@ -139,7 +139,7 @@
                 <VBox class="taskDetails">
                   <Text text="{title}" class="taskTitle" wrapping="false" />
                   <ObjectStatus
-                    text="{parts: [{path: 'category'}, {path: 'dueDate'}], formatter: '.formatTaskMeta'}"
+                    text="{parts: [{path: 'category'}, {path: 'dueDate'}, {path: 'done'}], formatter: '.formatTaskMeta'}"
                     state="{parts: [{path: 'dueDate'}, {path: 'done'}], formatter: '.formatDueState'}"
                     class="taskMeta"
                   />
