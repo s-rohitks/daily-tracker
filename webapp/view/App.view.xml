@@ -4,163 +4,135 @@
   xmlns="sap.m"
   xmlns:core="sap.ui.core"
   xmlns:unified="sap.ui.unified"
-  xmlns:mc="sap.suite.ui.microchart"
   displayBlock="true"
 >
-  <Page id="mainPage" showHeader="false" class="trackerPage">
+  <Page id="mainPage" showHeader="false" enableScrolling="false" class="trackerPage">
     <content>
-      <HBox class="appShell" renderType="Bare">
+      <NavContainer id="nav">
+        <pages>
 
-        <!-- Sidebar -->
-        <VBox class="sideNav" renderType="Bare">
-          <Title text="daymark" level="H2" class="brandName" />
-          <Text text="DAILY PLANNER" class="brandCaption" />
+          <!-- Screen 1: task list -->
+          <Page id="pageToday" title="My tasks">
+            <content>
+              <VBox class="screen" renderType="Bare">
+                <Text id="dateLabel" class="dateLabel" />
+                <SegmentedButton id="taskFilter" selectedKey="today" selectionChange="onFilterChange" width="100%">
+                  <items>
+                    <SegmentedButtonItem key="today" text="Today" />
+                    <SegmentedButtonItem key="upcoming" text="Upcoming" />
+                    <SegmentedButtonItem key="all" text="All" />
+                    <SegmentedButtonItem key="completed" text="Done" />
+                  </items>
+                </SegmentedButton>
+                <MessageStrip text="{/saveStatus}" type="Error" showIcon="true" visible="{/saveError}" />
+                <List
+                  id="taskList"
+                  items="{
+                    path: '/visibleTasks',
+                    sorter: [
+                      { path: 'done', group: '.getTaskGroup' },
+                      { path: 'dueDate', comparator: '.compareDueDate' }
+                    ]
+                  }"
+                  showSeparators="None"
+                  backgroundDesign="Transparent"
+                  noDataText="No tasks here."
+                  class="taskList"
+                >
+                  <CustomListItem class="taskItem">
+                    <HBox alignItems="Center" class="taskRow" renderType="Bare">
+                      <CheckBox selected="{done}" select="onToggleTask" />
+                      <VBox class="taskDetails">
+                        <Text text="{title}" class="taskTitle" />
+                        <ObjectStatus
+                          text="{parts: [{path: 'category'}, {path: 'dueDate'}, {path: 'done'}], formatter: '.formatTaskMeta'}"
+                          state="{parts: [{path: 'dueDate'}, {path: 'done'}], formatter: '.formatDueState'}"
+                        />
+                        <ObjectStatus
+                          text="{path: 'priority', formatter: '.formatPriority'}"
+                          state="{path: 'priority', formatter: '.formatPriorityState'}"
+                        />
+                      </VBox>
+                      <Button icon="sap-icon://delete" type="Transparent" tooltip="Delete task" press="onDeleteTask" />
+                    </HBox>
+                  </CustomListItem>
+                </List>
+              </VBox>
+            </content>
+          </Page>
 
-          <SegmentedButton
-            id="taskFilter"
-            selectedKey="all"
-            selectionChange="onFilterChange"
-            class="navFilters"
-          >
+          <!-- Screen 2: add a task -->
+          <Page id="pageAdd" title="Add task">
+            <content>
+              <VBox class="screen" renderType="Bare">
+                <Label text="Task" labelFor="taskInput" />
+                <Input id="taskInput" placeholder="What needs to get done?" valueLiveUpdate="true" submit="onAddTask" maxLength="160" />
+                <Label text="Category" labelFor="categoryInput" />
+                <Input id="categoryInput" value="Personal" maxLength="40" />
+                <Label text="Due date" labelFor="dueDateInput" />
+                <DatePicker id="dueDateInput" valueFormat="yyyy-MM-dd" displayFormat="medium" width="100%" />
+                <Label text="Priority" labelFor="priorityInput" />
+                <Select id="priorityInput" selectedKey="medium" width="100%">
+                  <core:Item key="high" text="High" />
+                  <core:Item key="medium" text="Medium" />
+                  <core:Item key="low" text="Low" />
+                </Select>
+                <Button text="Add task" icon="sap-icon://add" type="Emphasized" press="onAddTask" width="100%" class="addButton" />
+              </VBox>
+            </content>
+          </Page>
+
+          <!-- Screen 3: progress and backup -->
+          <Page id="pageProgress" title="Progress">
+            <content>
+              <VBox class="screen" renderType="Bare">
+                <VBox class="card progressCard">
+                  <Text text="{/donePercent}%" class="bigNumber" />
+                  <Text text="{/completedCount} of {/totalCount} tasks done" />
+                  <ProgressIndicator percentValue="{/donePercent}" showValue="false" width="100%" />
+                </VBox>
+                <HBox class="card" justifyContent="SpaceBetween" alignItems="Center">
+                  <Text text="Overdue" />
+                  <ObjectStatus text="{/overdueCount}" state="Error" class="statValue" />
+                </HBox>
+                <HBox class="card" justifyContent="SpaceBetween" alignItems="Center">
+                  <Text text="Open" />
+                  <ObjectStatus text="{/openCount}" state="Information" class="statValue" />
+                </HBox>
+                <HBox class="card" justifyContent="SpaceBetween" alignItems="Center">
+                  <Text text="Completed" />
+                  <ObjectStatus text="{/completedCount}" state="Success" class="statValue" />
+                </HBox>
+                <unified:FileUploader
+                  buttonOnly="true"
+                  buttonText="Import backup"
+                  icon="sap-icon://upload"
+                  fileType="json"
+                  mimeType="application/json"
+                  sameFilenameAllowed="true"
+                  change="onImportBackup"
+                  width="100%"
+                />
+                <Button text="Export backup" icon="sap-icon://download" press="onExportBackup" width="100%" />
+                <Text text="Your tasks are saved automatically on this device." class="saveNote" />
+              </VBox>
+            </content>
+          </Page>
+        </pages>
+      </NavContainer>
+    </content>
+    <footer>
+      <Bar>
+        <contentMiddle>
+          <SegmentedButton id="mainNav" selectedKey="pageToday" selectionChange="onNavChange" width="100%">
             <items>
-              <SegmentedButtonItem key="all" text="All tasks ({= ${/openCount} + ${/completedCount}})" />
-              <SegmentedButtonItem key="today" text="Today ({/todayCount})" />
-              <SegmentedButtonItem key="upcoming" text="Upcoming ({/upcomingCount})" />
-              <SegmentedButtonItem key="completed" text="Done ({/completedCount})" />
+              <SegmentedButtonItem key="pageToday" text="Today" />
+              <SegmentedButtonItem key="pageAdd" text="Add task" />
+              <SegmentedButtonItem key="pageProgress" text="Progress" />
             </items>
           </SegmentedButton>
-
-          <HBox class="progressCard" alignItems="Center" renderType="Bare">
-            <VBox class="progressRing">
-              <mc:RadialMicroChart
-                size="Responsive"
-                valueColor="Good"
-                percentage="{= (${/openCount} + ${/completedCount}) > 0 ? Math.round(${/completedCount} * 100 / (${/openCount} + ${/completedCount})) : 0}"
-              />
-            </VBox>
-            <VBox>
-              <Text text="{/completedCount} done" class="progressValue" />
-              <Text text="{/openCount} still open" class="progressHint" />
-            </VBox>
-          </HBox>
-
-          <HBox class="backupActions" renderType="Bare">
-            <unified:FileUploader
-              buttonOnly="true"
-              buttonText="Import"
-              icon="sap-icon://upload"
-              fileType="json"
-              mimeType="application/json"
-              sameFilenameAllowed="true"
-              change="onImportBackup"
-              tooltip="Restore tasks from a JSON backup"
-            />
-            <Button
-              text="Export"
-              icon="sap-icon://download"
-              type="Transparent"
-              press="onExportBackup"
-              tooltip="Download a backup of your tasks"
-            />
-          </HBox>
-
-          <Text text="Saved automatically on this device." class="saveNote" />
-        </VBox>
-
-        <!-- Main area -->
-        <VBox class="mainContent" renderType="Bare">
-          <Text id="dateLabel" class="dateLabel" />
-          <Title text="Make today count." level="H1" class="welcomeTitle" />
-
-          <HBox class="quickAdd" wrap="Wrap" renderType="Bare">
-            <Input
-              id="taskInput"
-              placeholder="What needs to get done?"
-              valueLiveUpdate="true"
-              submit="onAddTask"
-              class="taskInput"
-              maxLength="160"
-            />
-            <Input
-              id="categoryInput"
-              placeholder="Category"
-              value="Personal"
-              maxLength="40"
-              class="categoryInput"
-            />
-            <DatePicker
-              id="dueDateInput"
-              valueFormat="yyyy-MM-dd"
-              displayFormat="MMM d"
-              placeholder="Due date"
-              class="dateInput"
-            />
-            <ComboBox id="priorityInput" selectedKey="medium" class="priorityInput">
-              <items>
-                <core:Item key="high" text="High" />
-                <core:Item key="medium" text="Medium" />
-                <core:Item key="low" text="Low" />
-              </items>
-            </ComboBox>
-            <Button
-              text="Add task"
-              icon="sap-icon://add"
-              type="Emphasized"
-              press="onAddTask"
-              class="addButton"
-            />
-          </HBox>
-
-          <MessageStrip
-            text="{/saveStatus}"
-            type="Error"
-            showIcon="true"
-            visible="{/saveError}"
-            class="saveMessage"
-          />
-
-          <List
-            id="taskList"
-            items="{
-              path: '/visibleTasks',
-              sorter: [
-                { path: 'done', group: '.getTaskGroup' },
-                { path: 'dueDate', comparator: '.compareDueDate' }
-              ]
-            }"
-            showSeparators="None"
-            backgroundDesign="Transparent"
-            noDataText="Nothing here yet — add a task above to get started."
-            class="taskList"
-          >
-            <CustomListItem type="Inactive" class="taskListItem">
-              <HBox alignItems="Center" class="taskRow" renderType="Bare">
-                <CheckBox selected="{done}" select="onToggleTask" />
-                <VBox class="taskDetails">
-                  <Text text="{title}" class="taskTitle" wrapping="false" />
-                  <ObjectStatus
-                    text="{parts: [{path: 'category'}, {path: 'dueDate'}, {path: 'done'}], formatter: '.formatTaskMeta'}"
-                    state="{parts: [{path: 'dueDate'}, {path: 'done'}], formatter: '.formatDueState'}"
-                    class="taskMeta"
-                  />
-                </VBox>
-                <ObjectStatus
-                  text="{path: 'priority', formatter: '.formatPriority'}"
-                  state="{path: 'priority', formatter: '.formatPriorityState'}"
-                  inverted="true"
-                  class="priorityStatus"
-                />
-                <Button
-                  icon="sap-icon://delete"
-                  type="Transparent"
-                  tooltip="Delete task"
-                  press="onDeleteTask"
-                />
-              </HBox>
-            </CustomListItem>
-          </List>
-        </VBox>
-      </HBox>
-    </content>
+        </contentMiddle>
+      </Bar>
+    </footer>
   </Page>
 </mvc:View>
