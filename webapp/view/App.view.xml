@@ -4,22 +4,47 @@
   xmlns="sap.m"
   xmlns:core="sap.ui.core"
   xmlns:unified="sap.ui.unified"
+  xmlns:mc="sap.suite.ui.microchart"
   displayBlock="true"
 >
   <Page id="mainPage" showHeader="false" class="trackerPage">
     <content>
-      <VBox class="pageContent">
-        <Bar class="topBar">
-          <contentLeft>
-            <HBox alignItems="Center" class="brand">
-              <core:Icon src="sap-icon://checklist" class="brandIcon" />
-              <VBox class="brandCopy">
-                <Title text="daymark" level="H2" class="brandName" />
-                <Text text="DAILY PLANNER" class="brandCaption" />
-              </VBox>
-            </HBox>
-          </contentLeft>
-          <contentRight>
+      <HBox class="appShell" renderType="Bare">
+
+        <!-- Sidebar -->
+        <VBox class="sideNav" renderType="Bare">
+          <Title text="daymark" level="H2" class="brandName" />
+          <Text text="DAILY PLANNER" class="brandCaption" />
+
+          <SegmentedButton
+            id="taskFilter"
+            selectedKey="all"
+            selectionChange="onFilterChange"
+            class="navFilters"
+          >
+            <items>
+              <SegmentedButtonItem key="all" text="All tasks ({= ${/openCount} + ${/completedCount}})" />
+              <SegmentedButtonItem key="today" text="Today ({/todayCount})" />
+              <SegmentedButtonItem key="upcoming" text="Upcoming" />
+              <SegmentedButtonItem key="completed" text="Done ({/completedCount})" />
+            </items>
+          </SegmentedButton>
+
+          <HBox class="progressCard" alignItems="Center" renderType="Bare">
+            <VBox class="progressRing">
+              <mc:RadialMicroChart
+                size="Responsive"
+                valueColor="Good"
+                percentage="{= (${/openCount} + ${/completedCount}) > 0 ? Math.round(${/completedCount} * 100 / (${/openCount} + ${/completedCount})) : 0}"
+              />
+            </VBox>
+            <VBox>
+              <Text text="{/completedCount} done" class="progressValue" />
+              <Text text="{/openCount} still open" class="progressHint" />
+            </VBox>
+          </HBox>
+
+          <HBox class="backupActions" renderType="Bare">
             <unified:FileUploader
               buttonOnly="true"
               buttonText="Import"
@@ -29,7 +54,6 @@
               sameFilenameAllowed="true"
               change="onImportBackup"
               tooltip="Restore tasks from a JSON backup"
-              class="headerAction"
             />
             <Button
               text="Export"
@@ -38,164 +62,105 @@
               press="onExportBackup"
               tooltip="Download a backup of your tasks"
             />
-          </contentRight>
-        </Bar>
-
-        <VBox class="mainContent">
-          <VBox class="welcomeBlock">
-            <Text id="dateLabel" class="dateLabel" />
-            <Title text="Make today count." level="H1" class="welcomeTitle" />
-            <Text
-              text="A focused plan for today, one small win at a time."
-              class="welcomeSubtitle"
-            />
-          </VBox>
-
-          <HBox class="statsRow" wrap="Wrap">
-            <VBox class="statCard statToday">
-              <HBox alignItems="Center" class="statHeading">
-                <core:Icon src="sap-icon://calendar" class="statIcon" />
-                <Text text="DUE TODAY" class="statLabel" />
-              </HBox>
-              <ObjectNumber number="{/todayCount}" unit="tasks" class="statNumber" />
-            </VBox>
-            <VBox class="statCard statOpen">
-              <HBox alignItems="Center" class="statHeading">
-                <core:Icon src="sap-icon://circle-task" class="statIcon" />
-                <Text text="OPEN TASKS" class="statLabel" />
-              </HBox>
-              <ObjectNumber number="{/openCount}" unit="tasks" class="statNumber" />
-            </VBox>
-            <VBox class="statCard statDone">
-              <HBox alignItems="Center" class="statHeading">
-                <core:Icon src="sap-icon://complete" class="statIcon" />
-                <Text text="COMPLETED" class="statLabel" />
-              </HBox>
-              <ObjectNumber number="{/completedCount}" unit="tasks" class="statNumber" />
-            </VBox>
           </HBox>
 
-          <Panel class="quickAddPanel" backgroundDesign="Transparent">
-            <VBox>
-              <HBox alignItems="Center" class="sectionHeading">
-                <core:Icon src="sap-icon://add" class="sectionIcon" />
-                <Title text="Add a task" level="H3" />
-              </HBox>
-              <HBox class="addTaskFields" wrap="Wrap" alignItems="Center">
-                <Input
-                  id="taskInput"
-                  placeholder="What needs to get done?"
-                  valueLiveUpdate="true"
-                  submit="onAddTask"
-                  class="taskInput"
-                  maxLength="160"
-                />
-                <Input
-                  id="categoryInput"
-                  placeholder="Category"
-                  value="Personal"
-                  maxLength="40"
-                  class="categoryInput"
-                />
-                <DatePicker
-                  id="dueDateInput"
-                  valueFormat="yyyy-MM-dd"
-                  displayFormat="MMM d"
-                  placeholder="Due date"
-                  class="dateInput"
-                />
-                <ComboBox id="priorityInput" selectedKey="medium" class="priorityInput">
-                  <items>
-                    <core:Item key="high" text="High priority" />
-                    <core:Item key="medium" text="Medium priority" />
-                    <core:Item key="low" text="Low priority" />
-                  </items>
-                </ComboBox>
-                <Button
-                  text="Add task"
-                  icon="sap-icon://add"
-                  type="Emphasized"
-                  press="onAddTask"
-                  class="addButton"
-                />
-              </HBox>
-            </VBox>
-          </Panel>
-
-          <VBox class="tasksSection">
-            <HBox class="tasksHeading" alignItems="Center" wrap="Wrap">
-              <VBox>
-                <Title text="Your tasks" level="H2" />
-                <Text text="Keep your day moving, one task at a time." class="tasksHint" />
-              </VBox>
-              <ToolbarSpacer />
-              <SegmentedButton
-                id="taskFilter"
-                selectedKey="all"
-                selectionChange="onFilterChange"
-                class="taskFilters"
-              >
-                <items>
-                  <SegmentedButtonItem key="all" text="All" />
-                  <SegmentedButtonItem key="today" text="Today" />
-                  <SegmentedButtonItem key="upcoming" text="Upcoming" />
-                  <SegmentedButtonItem key="completed" text="Done" />
-                </items>
-              </SegmentedButton>
-            </HBox>
-
-            <MessageStrip
-              text="{/saveStatus}"
-              type="Error"
-              showIcon="true"
-              visible="{/saveError}"
-              class="saveMessage"
-            />
-
-            <List
-              id="taskList"
-              items="{/visibleTasks}"
-              showSeparators="Inner"
-              noDataText="Nothing here yet — add a task above to get started."
-              class="taskList"
-            >
-              <CustomListItem type="Inactive" class="taskListItem">
-                <HBox alignItems="Center" class="taskRow">
-                  <CheckBox selected="{done}" select="onToggleTask" class="taskCheckbox" />
-                  <VBox class="taskDetails">
-                    <Text text="{title}" class="taskTitle" />
-                    <Text
-                      text="{parts: [{path: 'category'}, {path: 'dueDate'}], formatter: '.formatTaskMeta'}"
-                      class="taskMeta"
-                    />
-                  </VBox>
-                  <ToolbarSpacer />
-                  <ObjectStatus
-                    text="{path: 'priority', formatter: '.formatPriority'}"
-                    state="{path: 'priority', formatter: '.formatPriorityState'}"
-                    class="priorityStatus"
-                  />
-                  <Button
-                    icon="sap-icon://delete"
-                    type="Transparent"
-                    tooltip="Delete task"
-                    press="onDeleteTask"
-                    class="deleteButton"
-                  />
-                </HBox>
-              </CustomListItem>
-            </List>
-          </VBox>
-
-          <HBox class="saveFooter" alignItems="Center">
-            <core:Icon src="sap-icon://locked" class="saveIcon" />
-            <Text
-              text="Your tasks are saved automatically on this device."
-              class="saveFooterText"
-            />
-          </HBox>
+          <Text text="Saved automatically on this device." class="saveNote" />
         </VBox>
-      </VBox>
+
+        <!-- Main area -->
+        <VBox class="mainContent" renderType="Bare">
+          <Text id="dateLabel" class="dateLabel" />
+          <Title text="Make today count." level="H1" class="welcomeTitle" />
+
+          <HBox class="quickAdd" wrap="Wrap" renderType="Bare">
+            <Input
+              id="taskInput"
+              placeholder="What needs to get done?"
+              valueLiveUpdate="true"
+              submit="onAddTask"
+              class="taskInput"
+              maxLength="160"
+            />
+            <Input
+              id="categoryInput"
+              placeholder="Category"
+              value="Personal"
+              maxLength="40"
+              class="categoryInput"
+            />
+            <DatePicker
+              id="dueDateInput"
+              valueFormat="yyyy-MM-dd"
+              displayFormat="MMM d"
+              placeholder="Due date"
+              class="dateInput"
+            />
+            <ComboBox id="priorityInput" selectedKey="medium" class="priorityInput">
+              <items>
+                <core:Item key="high" text="High" />
+                <core:Item key="medium" text="Medium" />
+                <core:Item key="low" text="Low" />
+              </items>
+            </ComboBox>
+            <Button
+              text="Add task"
+              icon="sap-icon://add"
+              type="Emphasized"
+              press="onAddTask"
+              class="addButton"
+            />
+          </HBox>
+
+          <MessageStrip
+            text="{/saveStatus}"
+            type="Error"
+            showIcon="true"
+            visible="{/saveError}"
+            class="saveMessage"
+          />
+
+          <List
+            id="taskList"
+            items="{
+              path: '/visibleTasks',
+              sorter: [
+                { path: 'done', group: '.getTaskGroup' },
+                { path: 'dueDate' }
+              ]
+            }"
+            showSeparators="None"
+            backgroundDesign="Transparent"
+            noDataText="Nothing here yet — add a task above to get started."
+            class="taskList"
+          >
+            <CustomListItem type="Inactive" class="taskListItem">
+              <HBox alignItems="Center" class="taskRow" renderType="Bare">
+                <CheckBox selected="{done}" select="onToggleTask" />
+                <VBox class="taskDetails">
+                  <Text text="{title}" class="taskTitle" wrapping="false" />
+                  <ObjectStatus
+                    text="{parts: [{path: 'category'}, {path: 'dueDate'}], formatter: '.formatTaskMeta'}"
+                    state="{parts: [{path: 'dueDate'}, {path: 'done'}], formatter: '.formatDueState'}"
+                    class="taskMeta"
+                  />
+                </VBox>
+                <ObjectStatus
+                  text="{path: 'priority', formatter: '.formatPriority'}"
+                  state="{path: 'priority', formatter: '.formatPriorityState'}"
+                  inverted="true"
+                  class="priorityStatus"
+                />
+                <Button
+                  icon="sap-icon://delete"
+                  type="Transparent"
+                  tooltip="Delete task"
+                  press="onDeleteTask"
+                />
+              </HBox>
+            </CustomListItem>
+          </List>
+        </VBox>
+      </HBox>
     </content>
   </Page>
 </mvc:View>
